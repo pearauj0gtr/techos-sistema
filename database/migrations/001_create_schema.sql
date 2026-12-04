@@ -53,3 +53,4 @@ CREATE TABLE IF NOT EXISTS ordens_servico (
   INDEX idx_os_cliente (cliente_id),
   INDEX idx_os_equipamento (equipamento_id)
 ) ENGINE=InnoDB;
+
