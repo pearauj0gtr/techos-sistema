@@ -1,0 +1,55 @@
+CREATE DATABASE IF NOT EXISTS techos_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE techos_db;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  senha_hash VARCHAR(255) NOT NULL,
+  perfil ENUM('ADMIN','ATENDENTE','TECNICO') NOT NULL DEFAULT 'ATENDENTE',
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS clientes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(160) NOT NULL,
+  telefone VARCHAR(30),
+  documento VARCHAR(30) UNIQUE,
+  email VARCHAR(160),
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_clientes_nome (nome)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS equipamentos (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cliente_id BIGINT UNSIGNED NOT NULL,
+  modelo VARCHAR(140) NOT NULL,
+  numero_serie VARCHAR(100) UNIQUE,
+  descricao TEXT,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_equipamentos_cliente FOREIGN KEY (cliente_id)
+    REFERENCES clientes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  INDEX idx_equipamentos_cliente (cliente_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ordens_servico (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  cliente_id BIGINT UNSIGNED NOT NULL,
+  equipamento_id BIGINT UNSIGNED NOT NULL,
+  descricao_defeito TEXT NOT NULL,
+  status ENUM('ABERTA','EM_ANDAMENTO','CONCLUIDA','CANCELADA') NOT NULL DEFAULT 'ABERTA',
+  valor_servico DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  criado_por BIGINT UNSIGNED NOT NULL,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  concluido_em DATETIME NULL,
+  CONSTRAINT fk_os_cliente FOREIGN KEY (cliente_id)
+    REFERENCES clientes(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT fk_os_equipamento FOREIGN KEY (equipamento_id)
+    REFERENCES equipamentos(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT fk_os_usuario FOREIGN KEY (criado_por)
+    REFERENCES usuarios(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+  INDEX idx_os_status_data (status, criado_em),
+  INDEX idx_os_cliente (cliente_id),
+  INDEX idx_os_equipamento (equipamento_id)
+) ENGINE=InnoDB;

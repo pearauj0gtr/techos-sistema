@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechOS | Painel</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="/dashboard.html"><span class="brand-mark small">T</span> TechOS</a>
+<nav><a href="/dashboard.html" aria-current="page">Painel</a><a href="/clientes.html">Clientes</a><a href="/equipamentos.html">Equipamentos</a><a href="/ordens.html">Ordens de Serviço</a></nav>
+<button id="logout" class="btn ghost">Sair</button></header>
+<main class="container">
+  <section class="welcome"><div><p class="eyebrow">VISÃO GERAL</p><h1 id="welcome-title">Painel de controle</h1><p class="muted">Acompanhe os atendimentos da TechServices.</p></div><a class="btn primary" href="/ordens.html">Gerenciar OS</a></section>
+  <section class="stats">
+    <article class="stat-card"><span>Total de OS</span><strong id="total-os">—</strong></article>
+    <article class="stat-card"><span>Abertas</span><strong id="open-os">—</strong></article>
+    <article class="stat-card"><span>Em andamento</span><strong id="progress-os">—</strong></article>
+    <article class="stat-card"><span>Concluídas</span><strong id="done-os">—</strong></article>
+  </section>
+  <section class="panel"><div class="section-heading"><div><h2>Ordens recentes</h2><p class="muted">Atualizadas diretamente pela API.</p></div><a href="/ordens.html">Ver todas →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Protocolo</th><th>Cliente</th><th>Equipamento</th><th>Status</th></tr></thead><tbody id="recent-orders"><tr><td colspan="4">Carregando...</td></tr></tbody></table></div></section>
+  <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+</main><script type="module" src="/js/dashboard.js"></script></body></html>

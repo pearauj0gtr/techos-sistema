@@ -1,0 +1,4 @@
+-- A carga inicial do usuário administrador é feita com hash bcrypt pelo comando:
+-- npm run seed
+-- Esse script Node gera o hash seguro e insere um cliente/equipamento de demonstração.
+-- Execute schema.sql antes de npm run seed.
